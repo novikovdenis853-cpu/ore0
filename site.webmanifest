@@ -1,0 +1,17 @@
+{
+  "name": "ORE0",
+  "short_name": "ORE0",
+  "start_url": "/ore0/",
+  "scope": "/ore0/",
+  "display": "standalone",
+  "background_color": "#078cf0",
+  "theme_color": "#078cf0",
+  "icons": [
+    {
+      "src": "/ore0/ore0-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
