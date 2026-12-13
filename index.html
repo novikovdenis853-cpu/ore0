@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2788e3">
+<title>ORE0</title>
+<style>
+:root{--c1:#1769c5;--c2:#2788e3;--c3:#56a9f4;--lt:rgba(91,177,255,.62);--dk:rgba(0,43,105,.62);--br:rgba(95,180,255,.52);--bl:rgba(0,48,112,.48);--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;overflow:hidden;background:var(--c2);font-family:var(--sf);color:#fff;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+#bg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(165deg,var(--c1),var(--c2) 45%,var(--c3))}
+#bg:before{content:"";position:absolute;inset:-10%;filter:blur(30px);background:radial-gradient(34% 18% at 8% 36%,var(--lt),transparent 72%),radial-gradient(52% 28% at 96% 8%,var(--dk),transparent 74%),radial-gradient(40% 20% at 98% 98%,var(--br),transparent 72%),radial-gradient(34% 20% at 2% 90%,var(--bl),transparent 72%),radial-gradient(30% 14% at 12% 12%,var(--lt),transparent 72%)}
+#stage{position:absolute;left:50%;top:50%;width:375px;height:812px;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center}
+.glass{position:absolute;background:rgba(12,48,82,.66);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.t{position:absolute;white-space:nowrap;line-height:1}.hit{position:absolute;cursor:pointer}.hit:active{opacity:.55}
+#logo{position:absolute;left:34px;top:128px;width:300px;height:58px;display:flex;align-items:center;letter-spacing:-1.5px;font-weight:750;font-size:49px;text-shadow:0 2px 18px #003d3977}
+.mark{display:none}
+#sub1{left:35px;top:183px;font:600 14px var(--sf)}#sub2{left:35px;top:204px;font:500 14px var(--sf);color:rgba(255,255,255,.52)}
+.row{font-size:15px;font-weight:500;left:96px;transform:translateY(-50%)}.sep{position:absolute;left:61px;width:253px;height:1px;background:rgba(255,255,255,.18)}
+#home{transition:opacity .3s}.tileicon{position:absolute;left:58px;width:30px;height:30px;display:grid;place-items:center;font-size:23px;color:#e8ffff}
+.chevron{position:absolute;left:300px;width:18px;height:28px;top:0;color:#ffffff9c;font-size:27px;font-weight:200}
+.dis{opacity:.3;pointer-events:none}
+#jbc{left:31px;top:252px;width:313px;height:1200px;border-radius:22px 22px 0 0;opacity:0;pointer-events:none;transform:translateY(30px);transition:.45s}
+#pm{display:none;position:absolute;inset:0}
+#pm h2{position:absolute;left:0;width:375px;text-align:center;top:405px;transform:translateY(-50%);font:400 16px var(--sf);white-space:nowrap}
+.pk{position:absolute;top:456px;width:72px;cursor:pointer;text-align:center}.pk img{width:60px;height:60px;border-radius:14px;display:block;margin:6px auto 0;background:#ffffff20;padding:13px}.pk .lab{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:8px;font-size:13px;line-height:15px;width:72px}
+.pk .c{width:17px;height:17px;border-radius:50%;border:1.5px solid #ffffff8c;position:relative}.pk.on .c{background:#fff;border-color:#fff}.pk.on .c:after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #046f6a;border-width:0 2px 2px 0;transform:rotate(42deg)}
+#pmh{position:absolute;left:0;width:375px;text-align:center;top:586px;font-size:11.5px;line-height:15px;color:#ffffff6b}
+#cb,#ob{position:absolute;left:78px;top:752px;width:220px;height:46px;border-radius:16px;background:rgba(12,48,82,.66);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;font-size:15.5px}
+#ob{left:98px;top:690px;width:180px;height:40px;border-radius:20px;background:rgba(12,48,82,.66);font-size:14px}
+.ov{position:absolute;inset:0;background:#0009;backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}.ov.on{opacity:1;pointer-events:auto}
+.md{position:absolute;left:30px;top:123px;width:314px;height:567px;border-radius:18px;background:rgba(78,92,102,.36);backdrop-filter:blur(20px);overflow:hidden;transform:scale(.94);opacity:0;transition:.3s;z-index:6;pointer-events:none}.md.on{transform:none;opacity:1;pointer-events:auto}
+.sc{height:567px;overflow-y:auto;scrollbar-width:none;padding-bottom:50px}.sc::-webkit-scrollbar{display:none}
+.mt{height:30px;margin-top:16px;text-align:center;font-size:16.5px;font-weight:600;line-height:30px;position:relative}
+.dvd{height:1px;background:#ffffff24;margin:15px 34px 0}
+.cb{display:flex;align-items:center;justify-content:center;gap:12px;height:36px;margin:0 0 8.5px 48px;width:218px;border:1px solid #ffffff33;border-radius:10px;background:#ffffff0a;font-size:15px;font-weight:600;cursor:pointer}
+.sec{height:24px;line-height:24px;padding-left:45px;font-size:12.5px;font-weight:600;color:#ffffff80;text-transform:uppercase;letter-spacing:.1px}
+.st{display:flex;align-items:center;padding:0 24px 0 46px;height:46px;font-size:15px;line-height:19px;cursor:pointer;white-space:nowrap}.st.tg{height:56px}.st.jm{height:76px}.st:active,.th:active{background:#ffffff0d}
+.st .v{margin-left:auto;color:#ffffff73;font-size:14px;text-align:right}.st .ch{width:8px;height:13px;margin-left:7px;opacity:.5;flex:none}
+.sw{margin-left:auto;width:51px;height:31px;border-radius:16px;background:#7878805c;position:relative;flex:none;transition:background .2s}.sw:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0004;transition:transform .2s}.sw.on{background:#34c759}.sw.on:after{transform:translateX(20px)}
+.th{display:flex;align-items:center;height:46px;padding:0 24px 0 46px;font-size:15px;cursor:pointer}.th .v{margin-left:auto;color:#ffffff73}
+.dv{display:flex;height:35px;align-items:center;font-size:14px;font-weight:600;color:#ffffffa8;position:relative}.dv span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.note{font-size:12px;color:#ffffff80;text-align:center;margin:15px 20px}
+#toast{position:absolute;left:187px;top:72px;transform:translate(-50%,-20px);background:#121e24eb;padding:12px 20px;border-radius:22px;font-size:15px;opacity:0;transition:.3s;z-index:30;pointer-events:none;white-space:nowrap}#toast.s{opacity:1;transform:translate(-50%,0)}
+#credits .cb{height:44px}.subpage{display:none}.subpage.show{display:block}
+#themeList .st{height:48px}
+@media(max-height:812px){#stage{transform:translate(-50%,-50%) scale(var(--scale,1))}}
+
+#blackout{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:9999}
+#blackout.show{display:flex}
+#bg:has(#blackout.show){background:#000}
+#bg:has(#blackout.show):before{display:none}
+body:has(#blackout.show){background:#000}
+#blackout svg{width:82px;height:96px;display:block;fill:#fff}
+</style>
+</head>
+<body><div id="bg"><div id="stage">
+<div id="logo"><span>ORE0</span></div>
+<div class="t" id="sub1">iOS 26.0 - iOS 27.3</div><div class="t" id="sub2">ORE0 + made by ORE0 team</div>
+<div id="home">
+<div class="glass" style="left:31px;top:295px;width:313px;height:300px"></div>
+<div class="tileicon" style="top:321px">⚙</div><div class="t row" style="top:336px">Settings</div><div class="chevron" style="top:322px">›</div>
+<div class="hit" style="left:31px;top:300px;width:313px;height:72px" onclick="openSheet('md1')"></div>
+<div class="sep" style="top:371px"></div>
+<div class="tileicon" style="top:395px">↻</div><div class="t row" style="top:409px;left:92px">Restart SpringBoard</div><div class="hit" style="left:31px;top:373px;width:313px;height:72px" onclick="toast('Preview only · no device changes')"></div>
+<div class="sep" style="top:445px"></div>
+<div class="tileicon" style="top:467px">⌁</div><div class="t row" style="top:482px;left:95px">Reboot Userspace</div><div class="hit" style="left:31px;top:446px;width:313px;height:72px" onclick="toast('Preview only · no device changes')"></div>
+<div class="sep" style="top:517px"></div>
+<div class="tileicon" style="top:539px">ⓘ</div><div class="t row" style="top:554px;left:95px">Credits</div><div class="chevron" style="top:541px">›</div>
+<div class="hit" style="left:31px;top:519px;width:313px;height:72px" onclick="openSheet('md2')"></div>
+<div class="glass" style="left:31px;top:672px;width:313px;height:58px;background:rgba(12,48,82,.66)"></div>
+<div style="position:absolute;left:0;width:375px;top:672px;height:58px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:15.5px;pointer-events:none"><span style="font-size:22px">◉</span><span>Jailbreak</span></div>
+<div class="hit" style="left:31px;top:672px;width:313px;height:58px" onclick="openPackages()"></div>
+</div>
+
+<div id="pm"><h2><span class="t1">Select package managers</span><span class="t2" style="display:none">Optional apps</span></h2>
+<div class="pk on pkg" style="left:48px" onclick="this.classList.toggle('on')"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23f2a64a'/%3E%3Cpath d='M11 27 20 9l9 18H11Z' fill='white'/%3E%3C/svg%3E"><div class="lab">Dropi<span class="c"></span></div></div>
+<div class="pk pkg" style="left:155px" onclick="this.classList.toggle('on')"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%238c66e8'/%3E%3Cpath d='M9 29 20 8l11 21H9Z' fill='white'/%3E%3C/svg%3E"><div class="lab">Sileo<span class="c"></span></div></div>
+<div class="pk pkg" style="left:262px" onclick="this.classList.toggle('on')"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%234b91d1'/%3E%3Cpath d='M10 12h20v4H10zm0 7h20v4H10zm0 7h20v4H10Z' fill='white'/%3E%3C/svg%3E"><div class="lab">Zebra<span class="c"></span></div></div>
+<div class="pk pko" style="left:48px;display:none" onclick="this.classList.toggle('on')"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%239b79d4'/%3E%3Cpath d='M10 12h20v16H10z' fill='white'/%3E%3C/svg%3E"><div class="lab">TrollStore<span class="c"></span></div></div>
+<div class="pk pko" style="left:155px;display:none" onclick="this.classList.toggle('on')"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%233fbd9a'/%3E%3Cpath d='M12 9h16v22H12z' fill='white'/%3E%3C/svg%3E"><div class="lab">NewTerm 3 Beta<span class="c"></span></div></div>
+<div class="pk pko" style="left:262px;display:none" onclick="this.classList.toggle('on')"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23df8e8e'/%3E%3Ccircle cx='20' cy='20' r='9' fill='white'/%3E%3C/svg%3E"><div class="lab">Gestalt Super<span class="c"></span></div></div>
+<div class="pk pko" style="left:155px;top:572px;display:none" onclick="this.classList.toggle('on')"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%238ca5b5'/%3E%3Cpath d='M11 10h18v20H11z' fill='white'/%3E%3C/svg%3E"><div class="lab">Filza<span class="c"></span></div></div>
+<div id="ob" onclick="toggleOptional()"><span class="o1">Optional apps</span><span class="o2" style="display:none">Back</span></div>
+<div id="pmh">If you are unsure which one to<br>select, choose the default</div>
+<div id="cb" onclick="toast('Demo only · no jailbreak is performed')">Continue <span>›</span></div></div>
+
+<div class="ov" id="ov" onclick="closeSheets()"></div>
+<div class="md" id="md1"><div class="sc"><div id="settingsPage"><div class="mt">Settings</div>
+<div class="sec" style="margin-top:22px">Exploits</div>
+<div class="st">Kernel Exploit <span class="v">Default</span><span class="ch">›</span></div>
+<div class="st">PAC Bypass <span class="v">None</span><span class="ch">›</span></div>
+<div class="st">SPTM Bypass <span class="v">Default</span><span class="ch">›</span></div>
+<div class="sec" style="margin-top:8px">Jailbreak Settings</div>
+<div class="st tg" onclick="toggleSwitch(this)">Tweak Injection<div class="sw on"></div></div>
+<div class="st tg" onclick="toggleSwitch(this)">Verbose Logs<div class="sw"></div></div>
+<div class="st tg" onclick="toggleSwitch(this)"><span>iDownload<br>(Developer Shell)</span><div class="sw"></div></div>
+<div class="st tg" onclick="toggleSwitch(this)">Allow JIT in Apps<div class="sw on"></div></div>
+<div class="st jm"><span>Jetsam<br>Multiplier</span><span class="v">3x<br>(Recommended)</span><span class="ch">›</span></div>
+<div class="st tg" onclick="toggleSwitch(this)">Remove Jailbreak<div class="sw"></div></div>
+<div class="sec" style="margin-top:8px">Customization</div>
+<div class="th" onclick="showTheme()">Theme <span class="v" id="themeName">ORE0</span><span class="ch">›</span></div>
+<div class="sec" style="margin-top:8px">Boot Logo</div>
+<div class="st tg" onclick="toggleSwitch(this)">Enabled<div class="sw on"></div></div>
+<div class="st tg" onclick="toggleSwitch(this)"><span>Custom<br>Boot Logo</span><div class="sw"></div></div>
+</div><div id="themeList" class="subpage"><div class="mt"><span style="position:absolute;left:24px;cursor:pointer" onclick="showTheme(false)">‹</span>Theme</div><div class="st" onclick="setTheme('ORE0')">ORE0 <span class="v">✓</span></div><div class="st" onclick="setTheme('Classic')">Classic</div><div class="st" onclick="setTheme('Dark')">Dark</div></div></div></div>
+<div class="md" id="md2"><div class="sc" id="credits"><div class="mt">ORE0 - Credits</div><div class="dvd"></div><div style="height:7px"></div>
+<div class="cb" onclick="toast('Independent ORE0 interface concept')">◈　Source Code</div><div class="cb" onclick="toast('Community link not configured')">◎　Community</div><div class="cb" onclick="toast('Credits and licenses')">▤　Licenses</div>
+<div class="sec" style="margin-top:28px">Developers</div>
+<div class="dv" style="margin-top:19px"><span style="left:110px">ORE0 Team</span><span style="left:218px">Contributors</span></div>
+<div class="sec" style="margin-top:23px">UI and Design</div><div class="dv" style="margin-top:18px"><span style="left:110px">ORE0 UI</span><span style="left:220px">Design</span></div>
+<div class="sec" style="margin-top:23px">Credits</div><div class="dv" style="margin-top:18px"><span style="left:110px">Community</span><span style="left:218px">Open source</span></div>
+<p class="note">Independent visual concept. Not affiliated with the original project.</p></div></div>
+<div id="toast"></div>
+<div id="blackout" aria-hidden="true">
+<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" aria-label="Apple">
+<path d="M66.8 19.2c4.1-5 5.6-10.2 5.2-15.2-5.3.4-11.2 3.2-14.9 7.5-3.4 3.9-5.9 9.2-5.2 14.3 5.6.4 11.1-2.7 14.9-6.6ZM83.5 63.1c-.1-13.2 10.8-19.6 11.3-19.9-6.2-9-15.8-10.2-19.2-10.3-8.1-.8-15.8 4.8-19.9 4.8-4.2 0-10.5-4.6-17.2-4.5-8.8.1-16.9 5.1-21.4 12.9-9.2 15.9-2.4 39.5 6.6 52.4 4.4 6.3 9.6 13.4 16.4 13.1 6.5-.3 9-4.2 16.9-4.2 7.9 0 10.2 4.2 17.1 4.1 7.1-.1 11.6-6.4 15.9-12.8 5-7.3 7.1-14.4 7.2-14.8-.2-.1-13.6-5.2-13.7-20.8Z"/>
+</svg>
+</div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+function fit(){const scale=Math.min(innerWidth/375,innerHeight/812);$('stage').style.setProperty('--scale',scale)}
+addEventListener('resize',fit);fit();
+function toast(s){const t=$('toast');t.textContent=s;t.classList.add('s');clearTimeout(window.tt);window.tt=setTimeout(()=>t.classList.remove('s'),2200)}
+function openSheet(id){$('ov').classList.add('on');$(id).classList.add('on')}
+function closeSheets(){$('ov').classList.remove('on');document.querySelectorAll('.md').forEach(x=>x.classList.remove('on'))}
+function toggleSwitch(el){el.querySelector('.sw').classList.toggle('on')}
+function showTheme(show=true){$('settingsPage').style.display=show?'none':'block';$('themeList').classList.toggle('show',show)}
+function setTheme(n){$('themeName').textContent=n;showTheme(false);toast('Theme set to '+n)}
+function openPackages(){$('blackout').classList.add('show');$('blackout').setAttribute('aria-hidden','false');}
+function toggleOptional(){const p=$('pm'),opt=p.classList.toggle('opt');document.querySelectorAll('.pko').forEach(x=>x.style.display=opt?'block':'none');document.querySelectorAll('.pkg').forEach(x=>x.style.display=opt?'none':'block');p.querySelector('.t1').style.display=opt?'none':'inline';p.querySelector('.t2').style.display=opt?'inline':'none';$('ob').querySelector('.o1').style.display=opt?'none':'inline';$('ob').querySelector('.o2').style.display=opt?'inline':'none';$('pmh').style.display=opt?'none':'block';}
+</script></body></html>
