@@ -8,6 +8,12 @@
   "theme_color": "#078cf0",
   "icons": [
     {
+      "src": "/ore0/ore0-apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "/ore0/ore0-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
